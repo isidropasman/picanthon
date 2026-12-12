@@ -59,13 +59,13 @@ function cover(category: string, name: string, index: number): string {
 }
 
 async function main(): Promise<void> {
-  const outDir = path.join(process.cwd(), 'public', 'seed');
+  const outDir = path.join(process.cwd(), 'public', 'products');
   await mkdir(outDir, { recursive: true });
   for (const [index, product] of SEED_PRODUCTS.entries()) {
     const svg = cover(product.category, product.name, index);
     await sharp(Buffer.from(svg)).webp({ quality: 82 }).toFile(path.join(outDir, `${product.slug}.webp`));
   }
-  process.stdout.write(`${SEED_PRODUCTS.length} portadas generadas en public/seed\n`);
+  process.stdout.write(`${SEED_PRODUCTS.length} portadas generadas en public/products\n`);
 }
 
 main().catch((cause: unknown) => {

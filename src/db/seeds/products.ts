@@ -126,6 +126,28 @@ export const SEED_PRODUCTS: SeedProduct[] = [
     status: 'published',
   },
   {
+    id: 'a1000000-0000-4000-8000-000000000011',
+    slug: 'faraday-redactor-de-informes',
+    name: 'Redactor de Informes',
+    description:
+      'El informe del pentest, escrito mientras todavía te acordás de todo. Toma los hallazgos validados y arma dos versiones: una ejecutiva de una página para quien decide el presupuesto y otra técnica con evidencia, impacto y remediación para quien arregla. Mantiene el mismo criterio de severidad de punta a punta.',
+    priceCents: ars(175_000),
+    stock: 14,
+    category: 'faraday',
+    status: 'published',
+  },
+  {
+    id: 'a1000000-0000-4000-8000-000000000012',
+    slug: 'safe-u-auditor-de-terceros',
+    name: 'Auditor de Terceros',
+    description:
+      'Sabé cuánto riesgo te suma cada proveedor. Lee los cuestionarios de seguridad que te devuelven, los contrasta con lo que el proveedor expone públicamente y marca las respuestas que no cierran. Te deja un ranking de terceros por exposición y las tres preguntas que conviene repreguntar.',
+    priceCents: ars(215_000),
+    stock: 9,
+    category: 'safe-u',
+    status: 'published',
+  },
+  {
     id: 'a1000000-0000-4000-8000-000000000013',
     slug: 'faraday-cazador-de-secretos',
     name: 'Cazador de Secretos',
@@ -138,7 +160,8 @@ export const SEED_PRODUCTS: SeedProduct[] = [
   },
 ];
 
-export const seedImageUrl = (slug: string) => `/seed/${slug}.webp`;
+// El check products_image_url_shape solo admite assets propios bajo /products/.
+export const seedImageUrl = (slug: string) => `/products/${slug}.webp`;
 
 export async function seedProducts(db: Db): Promise<number> {
   const base = Date.now();
