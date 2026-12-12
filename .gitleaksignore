@@ -1,5 +1,6 @@
-# Valores de ejemplo (`sk_test_placeholder`) usados en CI y tests, no claves reales.
+# Valores de ejemplo usados en CI y tests, no claves reales.
 # Ya se reemplazaron por un valor que no dispara la regla; estas huellas cubren el historial.
 8031cfcbe7c7f9a1b12efe7988c9f6a5fede2405:.github/workflows/ci.yml:stripe-access-token:26
 a96a15de6c28b07fd2aa0af18a084be17140aa1c:tests/integration/setup.ts:stripe-access-token:3
 a96a15de6c28b07fd2aa0af18a084be17140aa1c:tests/integration/setup.ts:stripe-access-token:7
+6a3b2d274e81ff9bb540271356166dea4aa6fec2:.gitleaksignore:stripe-access-token:1
