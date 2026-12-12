@@ -27,7 +27,7 @@ export default async function RootLayout({ children }: Readonly<{ children: Reac
       signUpUrl="/registro"
       signInFallbackRedirectUrl="/"
       signUpFallbackRedirectUrl="/"
-      allowedRedirectOrigins={[env.APP_URL]}
+      allowedRedirectOrigins={env.ADMIN_HOST ? [env.APP_URL, `https://${env.ADMIN_HOST}`] : [env.APP_URL]}
       telemetry={false}
     >
       <html lang="es" className={`${geistSans.variable} ${geistMono.variable}`}>

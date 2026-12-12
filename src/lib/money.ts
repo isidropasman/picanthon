@@ -1,6 +1,9 @@
 export const STORE_CURRENCY = 'ARS' as const;
 export const MIN_CHARGE_CENTS = 100_000;
 
+// Stripe acepta hasta ocho dígitos en la unidad mínima de la moneda.
+export const MAX_ORDER_TOTAL_CENTS = 99_999_999;
+
 export const MAX_QTY_PER_LINE = 10;
 export const MAX_CART_LINES = 20;
 // La sesión de la pasarela vence antes que la orden: Stripe rechaza expires_at a menos de 30 minutos.

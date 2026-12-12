@@ -28,11 +28,6 @@ export async function SiteHeader() {
               <Link href="/perfil" className={linkClass}>
                 Perfil
               </Link>
-              {user.role === 'admin' ? (
-                <Link href="/admin" className="text-sm text-chili transition hover:text-paper">
-                  Admin
-                </Link>
-              ) : null}
               <SignOutButton />
             </>
           ) : (

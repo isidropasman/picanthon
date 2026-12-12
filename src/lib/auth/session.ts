@@ -1,10 +1,12 @@
 import 'server-only';
 import { cache } from 'react';
+import { headers } from 'next/headers';
 import { notFound, redirect } from 'next/navigation';
 import { auth, clerkClient } from '@clerk/nextjs/server';
 import { env } from '@/env';
 import { isSessionRevoked } from '@/lib/auth/session-denylist';
 import { logger } from '@/lib/logger';
+import { isAdminHost } from '@/lib/request';
 
 export type SessionUser = { userId: string; sessionId: string; role: 'customer' | 'admin' };
 export type AdminUser = SessionUser & { role: 'admin' };
@@ -31,6 +33,7 @@ export const getSessionUser = cache(async (): Promise<SessionUser | null> => {
 });
 
 export async function getAdminUser(): Promise<AdminUser | null> {
+  if (!isAdminHost(await headers(), env.ADMIN_HOST)) return null;
   const user = await getSessionUser();
   if (!user || user.role !== 'admin') return null;
   if (env.ADMIN_REQUIRE_MFA === 'true' && !(await lookupRole(user.userId)).mfa) return null;

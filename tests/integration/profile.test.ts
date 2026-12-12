@@ -71,23 +71,23 @@ describe('profileSchema', () => {
     ['10.000 caracteres', 'a'.repeat(10_000)],
     ['un caracter más que el máximo', 'a'.repeat(121)],
     ['emoji simple', 'Juan 😀'],
-    ['emoji con ZWJ', 'Juan 👨‍👩‍👧'],
+    ['emoji con ZWJ', 'Juan 👨\u200D👩\u200D👧'],
     ['bandera', 'Juan 🇦🇷'],
     ['tono de piel', 'Juan 👍🏽'],
-    ['U+202E', 'Juan ‮nimda'],
-    ['U+200B', 'Ju​an'],
-    ['U+200D', 'Ju‍an'],
+    ['U+202E', 'Juan \u202Enimda'],
+    ['U+200B', 'Ju\u200Ban'],
+    ['U+200D', 'Ju\u200Dan'],
     ['byte nulo', 'Juan\u0000'],
     ['surrogate suelto', 'Juan \uD83D'],
-    ['uso privado', 'Juan '],
-    ['cuatro marcas combinantes', 'Juá̂̃̄n'],
+    ['uso privado', 'Juan \uE000'],
+    ['cuatro marcas combinantes', 'Juq\u0301\u0302\u0303\u0304n'],
     ['un solo caracter', 'J'],
   ])('rechaza fullName con %s', (_label, value) => {
     expect(profileSchema.safeParse({ ...valid, fullName: value }).success).toBe(false);
   });
 
   it('acepta hasta tres marcas combinantes seguidas', () => {
-    expect(profileSchema.safeParse({ ...valid, fullName: 'Jug̃́̂n' }).success).toBe(true);
+    expect(profileSchema.safeParse({ ...valid, fullName: 'Jug\u0303\u0301\u0302n' }).success).toBe(true);
   });
 
   it('colapsa saltos de línea y tabs a un espacio en campos de una línea', () => {

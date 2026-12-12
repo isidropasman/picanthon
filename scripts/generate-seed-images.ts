@@ -63,7 +63,7 @@ async function main(): Promise<void> {
   await mkdir(outDir, { recursive: true });
   for (const [index, product] of SEED_PRODUCTS.entries()) {
     const svg = cover(product.category, product.name, index);
-    await sharp(Buffer.from(svg)).webp({ quality: 82 }).toFile(path.join(outDir, `${product.slug}.webp`));
+    await sharp(Buffer.from(svg), { density: 108 }).webp({ quality: 86 }).toFile(path.join(outDir, `${product.slug}.webp`));
   }
   process.stdout.write(`${SEED_PRODUCTS.length} portadas generadas en public/products\n`);
 }

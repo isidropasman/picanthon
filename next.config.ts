@@ -1,6 +1,5 @@
 import type { NextConfig } from 'next';
 import { withBotId } from 'botid/next/config';
-import { env } from './src/env';
 
 const securityHeaders = [
   { key: 'Strict-Transport-Security', value: 'max-age=63072000; includeSubDomains; preload' },
@@ -18,10 +17,8 @@ const securityHeaders = [
 const nextConfig: NextConfig = {
   poweredByHeader: false,
   productionBrowserSourceMaps: false,
-  images: {
-    remotePatterns: [{ protocol: 'https', hostname: env.BLOB_PUBLIC_HOSTNAME, pathname: '/products/**' }],
-    dangerouslyAllowSVG: false,
-  },
+  // Sin remotePatterns: el optimizador solo sirve archivos propios y no se puede usar como proxy.
+  images: { dangerouslyAllowSVG: false },
   experimental: { serverActions: { bodySizeLimit: '4.5mb' } },
   turbopack: {
     rules: {

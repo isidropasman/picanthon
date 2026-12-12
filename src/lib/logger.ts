@@ -8,7 +8,11 @@ function write(level: 'info' | 'warn' | 'error', event: string, fields: ErrorFie
   for (const [k, v] of Object.entries(rest)) {
     if (v === null || ['string', 'number', 'boolean'].includes(typeof v)) entry[k] = v;
   }
-  if (cause instanceof Error) entry.cause = { name: cause.name, message: cause.message };
+  // Sin message: los errores de Postgres incluyen valores de la fila y pueden traer datos personales.
+  if (cause instanceof Error) {
+    const code = (cause as { code?: unknown }).code;
+    entry.cause = { name: cause.name, code: typeof code === 'string' ? code : null };
+  }
   process.stdout.write(`${JSON.stringify(entry)}\n`);
 }
 

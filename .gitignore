@@ -42,3 +42,7 @@ next-env.d.ts
 
 # auditoría interna: no se publica
 /docs/plan/auditoria/
+
+.vitest/
+test-results/
+playwright-report/

@@ -10,7 +10,10 @@ type LimitConfig = { limit: number; window: Window; failClosed: boolean };
 
 const LIMITS = {
   global: { limit: 300, window: '60 s', failClosed: false },
+  // Los anónimos se cuentan por IP y en el evento todos comparten red: topes altos para no bloquear al jurado.
+  'global.anon': { limit: 3000, window: '60 s', failClosed: false },
   'catalog.search': { limit: 30, window: '10 s', failClosed: false },
+  'catalog.search.anon': { limit: 300, window: '10 s', failClosed: false },
   mutations: { limit: 40, window: '60 s', failClosed: false },
   'webhook.payments': { limit: 300, window: '60 s', failClosed: false },
   'cart.mutate': { limit: 30, window: '60 s', failClosed: false },
