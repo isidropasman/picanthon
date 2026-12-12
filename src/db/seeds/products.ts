@@ -126,28 +126,6 @@ export const SEED_PRODUCTS: SeedProduct[] = [
     status: 'published',
   },
   {
-    id: 'a1000000-0000-4000-8000-000000000011',
-    slug: 'build101-jurado-express',
-    name: 'Jurado Express',
-    description:
-      'Evalúa demos con la misma vara para todos. Aplica la rúbrica del evento a cada proyecto y justifica cada puntaje con lo que vio en la demo. Entrega el ranking con los empates marcados para que el jurado humano decida.',
-    priceCents: ars(80_000),
-    stock: 9,
-    category: 'build101',
-    status: 'published',
-  },
-  {
-    id: 'a1000000-0000-4000-8000-000000000012',
-    slug: 'build101-copiloto-de-hackathon',
-    name: 'Copiloto de Hackathon',
-    description:
-      'De la idea al deploy en un fin de semana. Arma el backlog con lo mínimo que hace falta para la demo y corta alcance cuando el reloj no da. Cada tres horas revisa en qué está el equipo y avisa qué conviene soltar.',
-    priceCents: ars(45_000),
-    stock: 40,
-    category: 'build101',
-    status: 'published',
-  },
-  {
     id: 'a1000000-0000-4000-8000-000000000013',
     slug: 'faraday-cazador-de-secretos',
     name: 'Cazador de Secretos',

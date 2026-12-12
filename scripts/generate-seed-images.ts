@@ -12,7 +12,6 @@ const PALETTES: Record<string, [string, string, string]> = {
   'talo-pay': ['#14532d', '#22c55e', '#bbf7d0'],
   fardo: ['#4c1d95', '#8b5cf6', '#ddd6fe'],
   picante: ['#831843', '#ec4899', '#fbcfe8'],
-  build101: ['#713f12', '#eab308', '#fef08a'],
 };
 const FALLBACK: [string, string, string] = ['#18181b', '#71717a', '#e4e4e7'];
 

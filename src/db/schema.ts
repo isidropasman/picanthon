@@ -16,7 +16,7 @@ import {
   varchar,
 } from 'drizzle-orm/pg-core';
 
-export const PRODUCT_CATEGORIES = ['indumentaria', 'accesorios', 'hogar'] as const;
+export const PRODUCT_CATEGORIES = ['faraday', 'safe-u', 'picante', 'fardo', 'talo-pay'] as const;
 export type ProductCategory = (typeof PRODUCT_CATEGORIES)[number];
 
 export type ShippingAddress = {
