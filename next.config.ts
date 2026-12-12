@@ -14,11 +14,19 @@ const securityHeaders = [
   { key: 'Cross-Origin-Resource-Policy', value: 'same-origin' },
 ];
 
+// Un comodín en esta variable abriría el optimizador a hosts ajenos: solo se acepta un hostname literal.
+const blobHostname = process.env.BLOB_PUBLIC_HOSTNAME;
+const blobPatterns =
+  blobHostname && /^[a-z0-9-]+(\.[a-z0-9-]+)+$/.test(blobHostname)
+    ? [{ protocol: 'https' as const, hostname: blobHostname, port: '', pathname: '/products/**', search: '' }]
+    : [];
+
 const nextConfig: NextConfig = {
   poweredByHeader: false,
   productionBrowserSourceMaps: false,
-  // Sin remotePatterns: el optimizador solo sirve archivos propios y no se puede usar como proxy.
-  images: { dangerouslyAllowSVG: false },
+  // El optimizador solo sirve archivos propios y las portadas de nuestro store de Blob: con un único
+  // host exacto, sin query y sin seguir redirecciones, no se puede usar como proxy.
+  images: { dangerouslyAllowSVG: false, remotePatterns: blobPatterns, maximumRedirects: 0 },
   experimental: { serverActions: { bodySizeLimit: '4.5mb' } },
   turbopack: {
     rules: {

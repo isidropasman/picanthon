@@ -1,25 +1,33 @@
 'use client';
 
-import { useTransition } from 'react';
+import { useState } from 'react';
 import { useClerk } from '@clerk/nextjs';
 import { signOutAction } from '@/lib/auth/sign-out-action';
 
 export function SignOutButton() {
   const { signOut } = useClerk();
-  const [pending, start] = useTransition();
+  const [pending, setPending] = useState(false);
+
+  // Sin useTransition ni form action: la redirección de Clerk espera a que React cierre las
+  // transiciones abiertas, y una transición que a su vez espera a signOut no termina nunca.
+  async function handleSignOut() {
+    setPending(true);
+    try {
+      await signOutAction();
+      await signOut({ redirectUrl: '/' });
+    } finally {
+      setPending(false);
+    }
+  }
 
   return (
-    <form
-      action={() =>
-        start(async () => {
-          await signOutAction();
-          await signOut({ redirectUrl: '/' });
-        })
-      }
+    <button
+      type="button"
+      className="text-sm text-muted transition hover:text-paper"
+      disabled={pending}
+      onClick={handleSignOut}
     >
-      <button type="submit" className="text-sm text-muted transition hover:text-paper" disabled={pending}>
-        {pending ? 'Cerrando…' : 'Cerrar sesión'}
-      </button>
-    </form>
+      {pending ? 'Cerrando…' : 'Cerrar sesión'}
+    </button>
   );
 }
