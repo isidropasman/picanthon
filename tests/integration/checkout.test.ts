@@ -206,6 +206,32 @@ describe('carreras', () => {
     expect(await db.select().from(cartCoupons)).toHaveLength(1);
   });
 
+  // Con productos distintos no hay lock de producto compartido que ponga a los usuarios en fila:
+  // la única barrera es el resultado de consumeCoupon.
+  it('cupón de un solo uso, ocho usuarios con productos distintos en paralelo: una sola redención', async () => {
+    const coupon = await makeCoupon({ maxRedemptions: 1 });
+    const users = Array.from({ length: 8 }, (_, i) => `user_coupon_split_${i}`);
+    for (const user of users) {
+      const p = await makeProduct({ stock: 50, priceCents: 300_000 });
+      await makeProfile(user);
+      await putInCart(user, p, 1);
+      await applyCoupon(user, coupon);
+    }
+    const gateway = fakeGateway();
+
+    const results = await Promise.all(users.map((user) => startCheckout(user, gateway)));
+
+    expect(results.filter((r) => r.ok)).toHaveLength(1);
+    for (const failed of results.filter((r) => !r.ok)) {
+      expect(failed).toMatchObject({ error: { code: 'COUPON_INVALID' } });
+    }
+    expect(await redeemedCount(coupon)).toBe(1);
+    expect(await db.select().from(couponRedemptions)).toHaveLength(1);
+    const all = await db.select().from(orders);
+    expect(all).toHaveLength(1);
+    expect(all[0]).toMatchObject({ couponId: coupon, discountCents: 30_000, totalCents: 270_000 });
+  });
+
   it('el mismo usuario no redime dos veces el mismo cupón', async () => {
     const p = await makeProduct({ stock: 10, priceCents: 300_000 });
     const coupon = await makeCoupon({ maxRedemptions: 100 });

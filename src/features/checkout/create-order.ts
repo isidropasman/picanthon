@@ -331,7 +331,7 @@ async function createOrderTx(
 
   if (totals.coupon) {
     const consumed = await consumeCoupon(userId, tx, { couponId: totals.coupon.id, orderId: order.id });
-    if (!consumed) {
+    if (!consumed.ok) {
       logger.warn('coupon.rejected', { userId, reason: 'lost_at_checkout' });
       // La orden ya está insertada con descuento: solo un rollback completo la deshace.
       throw new CouponLostError();
