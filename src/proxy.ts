@@ -3,7 +3,8 @@ import { clerkMiddleware } from '@clerk/nextjs/server';
 import { env } from '@/env';
 import { isSessionRevoked } from '@/lib/auth/session-denylist';
 import { rateLimit, type LimitKey } from '@/lib/rate-limit';
-import { getClientIp, isAdminHost, requestHost } from '@/lib/request';
+import { getClientIp, isAdminHost } from '@/lib/request';
+import { isSameOriginPost } from '@/lib/same-origin';
 
 const ALLOWED_METHODS = new Set(['GET', 'HEAD', 'POST']);
 // Vercel corta en 4.5 MB; lo repetimos acá para responder 413 también en local y en otros hosts.
@@ -20,14 +21,6 @@ function tooMany(retryAfterSeconds: number): NextResponse {
     status: 429,
     headers: { 'Retry-After': String(retryAfterSeconds) },
   });
-}
-
-function sameOrigin(origin: string, req: NextRequest): boolean {
-  try {
-    return new URL(origin).host.toLowerCase() === requestHost(req.headers);
-  } catch {
-    return false;
-  }
 }
 
 function isNavigation(req: NextRequest): boolean {
@@ -47,8 +40,7 @@ export default clerkMiddleware(
       if (Number(req.headers.get('content-length') ?? 0) > MAX_BODY_BYTES) {
         return new NextResponse(null, { status: 413 });
       }
-      const origin = req.headers.get('origin');
-      if (!isWebhook && origin && !sameOrigin(origin, req)) {
+      if (!isWebhook && !isSameOriginPost(req.headers)) {
         return new NextResponse(null, { status: 403 });
       }
     }
