@@ -46,3 +46,7 @@ next-env.d.ts
 .vitest/
 test-results/
 playwright-report/
+
+# lo regenera `next dev`; son instrucciones para agentes, no parte del proyecto
+/AGENTS.md
+/CLAUDE.md
