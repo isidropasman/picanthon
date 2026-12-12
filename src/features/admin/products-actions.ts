@@ -1,6 +1,7 @@
 'use server';
 
 import { revalidatePath } from 'next/cache';
+import { redirect } from 'next/navigation';
 import {
   adjustProductStock,
   changeProductPrice,
@@ -105,6 +106,9 @@ export const deleteProductAction = adminAction
   .inputSchema(deleteProductSchema)
   .action(async ({ parsedInput, ctx }) => {
     const result = await softDeleteProduct(ctx.user, parsedInput.id);
-    if (result.ok) refreshStore();
-    return result;
+    if (!result.ok) return result;
+    refreshStore();
+    // La ficha abierta dejó de existir y la revalidación la vuelve a renderizar en esta misma respuesta:
+    // sin redirigir desde acá, el admin cae en un 404 antes de que el cliente llegue a navegar.
+    redirect('/admin/productos');
   });

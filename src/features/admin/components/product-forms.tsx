@@ -383,14 +383,14 @@ export function AdjustStockForm({ id, stock }: { id: string; stock: number }) {
 }
 
 export function DeleteProductForm({ id }: { id: string }) {
-  const router = useRouter();
   const { pending, feedback, submit } = useSubmit();
   const [confirming, setConfirming] = useState(false);
 
+  // Si el borrado sale bien, la acción redirige al listado y esta promesa no llega a resolverse.
   function onDelete(): void {
     submit(
       async () => unwrapAction(await deleteProductAction({ id })),
-      () => router.push('/admin/productos'),
+      () => undefined,
     );
   }
 
